@@ -31,13 +31,11 @@
    - 权限管理：开通 `im:message.group_msg` 和 `im:message:readonly`（让 bot 能收到群里未 @ 的消息、读群历史）。
    - 事件与回调：订阅方式选"使用长连接接收事件"，添加事件 `im.message.receive_v1`。
    - 创建版本并发布。
-4. **安装本 Skill**：把 `skills/lark-workflow` 目录复制或链接到你的 Agent 的 skills 目录，例如
-   - 通用：`~/.agents/skills/`
-   - Codex：`~/.codex/skills/`
-   - Claude Code：`~/.claude/skills/`
-   - Kiro：项目或用户级 `.kiro/skills/`
-
-   不同 Agent 的目录不同，以你使用的 Agent 的文档为准。
+4. **安装本 Skill**
+   ```
+   npx skills add hwei/lark-workflow -g -a codex -y
+   ```
+   这会把它复制到 `~/.agents/skills/lark-workflow`。Codex CLI、pi 和 Kiro CLI（3.7.1 及以上）都会读取这个目录，所以一份就够。`-a codex` 是为了只装到这个通用目录，避免 `skills` 把它同时链接进你以前选过的其他 Agent。其他 Agent 的目录不同，以其文档为准。更新用 `npx skills update`。
 5. **验证**：在任意项目里对 Agent 说"用 lark-workflow 开始飞书协作"。它应当创建一个群并发来第一条消息；你在群里回复，Agent 应当能收到。
 
 ## 使用
