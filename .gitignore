@@ -1,0 +1,12 @@
+# local state and credentials
+bindings.json
+.lark-workflow/
+*.local.*
+.env
+.env.*
+
+# scratch
+.tmp/
+.init.out
+.init.err
+*.log
