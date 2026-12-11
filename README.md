@@ -15,11 +15,11 @@
 
 需要 Node.js。所有步骤只做一次。
 
-1. **安装 lark-cli 和它的 Skills**
+1. **安装 lark-cli**
    ```
    npm install -g @larksuite/cli
-   npx skills add larksuite/cli -y -g
    ```
+   它的使用指南已内置在命令里（`lark-cli skills list` / `lark-cli skills read <name>`），不需要另外安装官方 Skills。
 2. **创建你自己的飞书应用**（在浏览器里确认）
    ```
    lark-cli config init --new --brand feishu

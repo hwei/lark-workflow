@@ -6,8 +6,9 @@ description: "Asynchronous human-agent collaboration over Feishu (Lark) using la
 # lark-workflow
 
 Lets the user talk to this agent session from Feishu (phone or desktop) without sitting at the terminal.
-This skill only adds conventions on top of the official `lark-cli` and its skills (`lark-im`, `lark-doc`, `lark-event`, `lark-shared`).
-Read `lark-shared` first if you have not used `lark-cli` in this session. Do not reimplement what `lark-cli` already does.
+This skill only adds conventions on top of the official `lark-cli`. Do not reimplement what it already does.
+`lark-cli` ships its own usage guides inside the binary. Read them on demand instead of guessing flags:
+`lark-cli skills list`, then `lark-cli skills read lark-shared` (auth and identities, read this first), `lark-im`, `lark-doc`, `lark-event`.
 
 ## Principles
 
@@ -44,7 +45,7 @@ Sub-agents reuse their parent session's chat. Identify them in message titles (f
 
 ## Sending
 
-Send as the bot into the bound chat. See the `lark-im` skill for text, markdown and card options.
+Send as the bot into the bound chat. See `lark-cli skills read lark-im` for text, markdown and card options.
 
 ```
 lark-cli im +messages-send --as bot --chat-id <chat_id> --text "..."
